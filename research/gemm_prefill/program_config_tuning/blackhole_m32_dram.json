@@ -1,0 +1,9 @@
+{
+  "schema_version": 2,
+  "arch": "blackhole",
+  "ac_memory": "packed_dram",
+  "rows": [
+    {"packer_l1_acc": true, "dst_full_sync_en": false, "m": 32, "k": 8192, "n": 8192, "dtype_a": "bfloat16", "dtype_b": "bfloat16", "dtype_c": "bfloat16", "bfp8_pack_precise": false, "fp32_dest_acc_en": false, "math_fidelity": "HiFi2", "schedule": "blackhole_12x1_0x0_diagonal_schedule", "program_config": {"in0_block_w": 4, "out_block_h": 1, "out_block_w": 22, "out_subblock_h": 1, "out_subblock_w": 2}, "execution_config": {"enable_input_read_lookahead": true}},
+    {"packer_l1_acc": true, "dst_full_sync_en": false, "m": 32, "k": 8192, "n": 16384, "dtype_a": "bfloat16", "dtype_b": "bfloat16", "dtype_c": "bfloat16", "bfp8_pack_precise": false, "fp32_dest_acc_en": false, "math_fidelity": "HiFi2", "schedule": "blackhole_12x1_0x0_diagonal_schedule", "program_config": {"in0_block_w": 4, "out_block_h": 1, "out_block_w": 43, "out_subblock_h": 1, "out_subblock_w": 1}, "execution_config": {"enable_input_read_lookahead": true}}
+  ]
+}
