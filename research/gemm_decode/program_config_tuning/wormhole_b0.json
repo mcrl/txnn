@@ -1,0 +1,924 @@
+{
+  "schema_version": 2,
+  "arch": "wormhole_b0",
+  "compute_grid": [
+    8,
+    8
+  ],
+  "bank_count": 12,
+  "rows": [
+    {
+      "m": 32,
+      "k": 1024,
+      "n": 2048,
+      "dtype_a": "bfloat16",
+      "dtype_b": "bfloat16",
+      "dtype_c": "bfloat16",
+      "bfp8_pack_precise": false,
+      "fp32_dest_acc_en": false,
+      "math_fidelity": "HiFi2",
+      "packer_l1_acc": true,
+      "dst_full_sync_en": false,
+      "program_config": {
+        "cores_per_bank": 2,
+        "block_k": 8
+      }
+    },
+    {
+      "m": 32,
+      "k": 1024,
+      "n": 5120,
+      "dtype_a": "bfloat16",
+      "dtype_b": "bfloat16",
+      "dtype_c": "bfloat16",
+      "fp32_dest_acc_en": true,
+      "math_fidelity": "HiFi2",
+      "packer_l1_acc": true,
+      "dst_full_sync_en": false,
+      "bfp8_pack_precise": false,
+      "program_config": {
+        "worker_count": 64,
+        "block_k": 2,
+        "k_partitions": 1,
+        "block_n": 2
+      }
+    },
+    {
+      "m": 32,
+      "k": 1024,
+      "n": 5120,
+      "dtype_a": "bfloat8_b",
+      "dtype_b": "bfloat8_b",
+      "dtype_c": "bfloat8_b",
+      "bfp8_pack_precise": true,
+      "fp32_dest_acc_en": true,
+      "math_fidelity": "HiFi2",
+      "packer_l1_acc": true,
+      "dst_full_sync_en": false,
+      "program_config": {
+        "cores_per_bank": 2,
+        "block_k": 1
+      }
+    },
+    {
+      "m": 32,
+      "k": 2048,
+      "n": 256,
+      "dtype_a": "bfloat16",
+      "dtype_b": "bfloat16",
+      "dtype_c": "bfloat16",
+      "bfp8_pack_precise": false,
+      "fp32_dest_acc_en": true,
+      "math_fidelity": "HiFi2",
+      "packer_l1_acc": true,
+      "dst_full_sync_en": false,
+      "program_config": {
+        "cores_per_bank": 2,
+        "block_k": 8
+      }
+    },
+    {
+      "m": 32,
+      "k": 2048,
+      "n": 384,
+      "dtype_a": "bfloat16",
+      "dtype_b": "bfloat16",
+      "dtype_c": "bfloat16",
+      "bfp8_pack_precise": false,
+      "fp32_dest_acc_en": true,
+      "math_fidelity": "HiFi2",
+      "packer_l1_acc": true,
+      "dst_full_sync_en": false,
+      "program_config": {
+        "cores_per_bank": 2,
+        "block_k": 8
+      }
+    },
+    {
+      "m": 32,
+      "k": 2048,
+      "n": 1024,
+      "dtype_a": "bfloat16",
+      "dtype_b": "bfloat16",
+      "dtype_c": "bfloat16",
+      "bfp8_pack_precise": false,
+      "fp32_dest_acc_en": false,
+      "math_fidelity": "HiFi2",
+      "packer_l1_acc": true,
+      "dst_full_sync_en": false,
+      "program_config": {
+        "cores_per_bank": 2,
+        "block_k": 8
+      }
+    },
+    {
+      "m": 32,
+      "k": 2048,
+      "n": 16032,
+      "dtype_a": "bfloat16",
+      "dtype_b": "bfloat16",
+      "dtype_c": "bfloat16",
+      "bfp8_pack_precise": false,
+      "fp32_dest_acc_en": false,
+      "math_fidelity": "HiFi2",
+      "packer_l1_acc": true,
+      "dst_full_sync_en": false,
+      "program_config": {
+        "cores_per_bank": 4,
+        "block_k": 8
+      }
+    },
+    {
+      "m": 32,
+      "k": 3072,
+      "n": 3072,
+      "dtype_a": "bfloat8_b",
+      "dtype_b": "bfloat8_b",
+      "dtype_c": "bfloat8_b",
+      "bfp8_pack_precise": true,
+      "fp32_dest_acc_en": true,
+      "math_fidelity": "HiFi2",
+      "packer_l1_acc": true,
+      "dst_full_sync_en": false,
+      "program_config": {
+        "cores_per_bank": 2,
+        "block_k": 8
+      }
+    },
+    {
+      "m": 32,
+      "k": 3072,
+      "n": 5120,
+      "dtype_a": "bfloat8_b",
+      "dtype_b": "bfloat8_b",
+      "dtype_c": "bfloat8_b",
+      "bfp8_pack_precise": true,
+      "fp32_dest_acc_en": true,
+      "math_fidelity": "HiFi2",
+      "packer_l1_acc": true,
+      "dst_full_sync_en": false,
+      "program_config": {
+        "cores_per_bank": 2,
+        "block_k": 4
+      }
+    },
+    {
+      "m": 32,
+      "k": 3072,
+      "n": 8192,
+      "dtype_a": "bfloat8_b",
+      "dtype_b": "bfloat8_b",
+      "dtype_c": "bfloat8_b",
+      "bfp8_pack_precise": true,
+      "fp32_dest_acc_en": false,
+      "math_fidelity": "HiFi2",
+      "packer_l1_acc": true,
+      "dst_full_sync_en": false,
+      "program_config": {
+        "cores_per_bank": 2,
+        "block_k": 4
+      }
+    },
+    {
+      "m": 32,
+      "k": 3072,
+      "n": 32064,
+      "dtype_a": "bfloat8_b",
+      "dtype_b": "bfloat8_b",
+      "dtype_c": "bfloat8_b",
+      "bfp8_pack_precise": true,
+      "fp32_dest_acc_en": false,
+      "math_fidelity": "HiFi2",
+      "packer_l1_acc": true,
+      "dst_full_sync_en": false,
+      "program_config": {
+        "cores_per_bank": 2,
+        "block_k": 2
+      }
+    },
+    {
+      "m": 32,
+      "k": 3200,
+      "n": 5120,
+      "dtype_a": "bfloat16",
+      "dtype_b": "bfloat16",
+      "dtype_c": "bfloat16",
+      "fp32_dest_acc_en": false,
+      "math_fidelity": "HiFi2",
+      "packer_l1_acc": true,
+      "dst_full_sync_en": false,
+      "bfp8_pack_precise": false,
+      "program_config": {
+        "worker_count": 48,
+        "block_k": 2,
+        "k_partitions": 1,
+        "block_n": 3
+      }
+    },
+    {
+      "m": 32,
+      "k": 3200,
+      "n": 5120,
+      "dtype_a": "bfloat8_b",
+      "dtype_b": "bfloat8_b",
+      "dtype_c": "bfloat8_b",
+      "bfp8_pack_precise": true,
+      "fp32_dest_acc_en": false,
+      "math_fidelity": "HiFi2",
+      "packer_l1_acc": true,
+      "dst_full_sync_en": false,
+      "program_config": {
+        "cores_per_bank": 2,
+        "block_k": 1
+      }
+    },
+    {
+      "m": 32,
+      "k": 3584,
+      "n": 2432,
+      "dtype_a": "bfloat8_b",
+      "dtype_b": "bfloat8_b",
+      "dtype_c": "bfloat8_b",
+      "bfp8_pack_precise": true,
+      "fp32_dest_acc_en": false,
+      "math_fidelity": "HiFi2",
+      "packer_l1_acc": true,
+      "dst_full_sync_en": false,
+      "program_config": {
+        "cores_per_bank": 2,
+        "block_k": 2
+      }
+    },
+    {
+      "m": 32,
+      "k": 3584,
+      "n": 3584,
+      "dtype_a": "bfloat8_b",
+      "dtype_b": "bfloat8_b",
+      "dtype_c": "bfloat8_b",
+      "bfp8_pack_precise": true,
+      "fp32_dest_acc_en": true,
+      "math_fidelity": "HiFi2",
+      "packer_l1_acc": true,
+      "dst_full_sync_en": false,
+      "program_config": {
+        "cores_per_bank": 2,
+        "block_k": 8
+      }
+    },
+    {
+      "m": 32,
+      "k": 3584,
+      "n": 4608,
+      "dtype_a": "bfloat8_b",
+      "dtype_b": "bfloat8_b",
+      "dtype_c": "bfloat8_b",
+      "bfp8_pack_precise": true,
+      "fp32_dest_acc_en": true,
+      "math_fidelity": "HiFi2",
+      "packer_l1_acc": true,
+      "dst_full_sync_en": false,
+      "program_config": {
+        "cores_per_bank": 2,
+        "block_k": 4
+      }
+    },
+    {
+      "m": 32,
+      "k": 3584,
+      "n": 8192,
+      "dtype_a": "bfloat8_b",
+      "dtype_b": "bfloat8_b",
+      "dtype_c": "bfloat8_b",
+      "bfp8_pack_precise": true,
+      "fp32_dest_acc_en": false,
+      "math_fidelity": "HiFi2",
+      "packer_l1_acc": true,
+      "dst_full_sync_en": false,
+      "program_config": {
+        "cores_per_bank": 2,
+        "block_k": 2
+      }
+    },
+    {
+      "m": 32,
+      "k": 3584,
+      "n": 18944,
+      "dtype_a": "bfloat8_b",
+      "dtype_b": "bfloat8_b",
+      "dtype_c": "bfloat8_b",
+      "bfp8_pack_precise": true,
+      "fp32_dest_acc_en": false,
+      "math_fidelity": "HiFi2",
+      "packer_l1_acc": true,
+      "dst_full_sync_en": false,
+      "program_config": {
+        "cores_per_bank": 2,
+        "block_k": 1
+      }
+    },
+    {
+      "m": 32,
+      "k": 3584,
+      "n": 37408,
+      "dtype_a": "bfloat8_b",
+      "dtype_b": "bfloat8_b",
+      "dtype_c": "bfloat8_b",
+      "bfp8_pack_precise": true,
+      "fp32_dest_acc_en": false,
+      "math_fidelity": "HiFi2",
+      "packer_l1_acc": true,
+      "dst_full_sync_en": false,
+      "program_config": {
+        "cores_per_bank": 2,
+        "block_k": 2
+      }
+    },
+    {
+      "m": 32,
+      "k": 4096,
+      "n": 8192,
+      "dtype_a": "bfloat8_b",
+      "dtype_b": "bfloat8_b",
+      "dtype_c": "bfloat8_b",
+      "bfp8_pack_precise": true,
+      "fp32_dest_acc_en": false,
+      "math_fidelity": "HiFi2",
+      "packer_l1_acc": true,
+      "dst_full_sync_en": false,
+      "program_config": {
+        "cores_per_bank": 2,
+        "block_k": 16
+      }
+    },
+    {
+      "m": 32,
+      "k": 5120,
+      "n": 1280,
+      "dtype_a": "bfloat16",
+      "dtype_b": "bfloat16",
+      "dtype_c": "bfloat16",
+      "fp32_dest_acc_en": true,
+      "math_fidelity": "HiFi2",
+      "packer_l1_acc": true,
+      "dst_full_sync_en": false,
+      "bfp8_pack_precise": false,
+      "program_config": {
+        "worker_count": 64,
+        "block_k": 8,
+        "k_partitions": 1,
+        "block_n": 2
+      }
+    },
+    {
+      "m": 32,
+      "k": 5120,
+      "n": 1280,
+      "dtype_a": "bfloat8_b",
+      "dtype_b": "bfloat8_b",
+      "dtype_c": "bfloat8_b",
+      "bfp8_pack_precise": true,
+      "fp32_dest_acc_en": true,
+      "math_fidelity": "HiFi2",
+      "packer_l1_acc": true,
+      "dst_full_sync_en": false,
+      "program_config": {
+        "cores_per_bank": 2,
+        "block_k": 4
+      }
+    },
+    {
+      "m": 32,
+      "k": 5120,
+      "n": 3200,
+      "dtype_a": "bfloat16",
+      "dtype_b": "bfloat16",
+      "dtype_c": "bfloat16",
+      "fp32_dest_acc_en": false,
+      "math_fidelity": "HiFi2",
+      "packer_l1_acc": true,
+      "dst_full_sync_en": false,
+      "bfp8_pack_precise": false,
+      "program_config": {
+        "worker_count": 60,
+        "block_k": 1,
+        "k_partitions": 1,
+        "block_n": 2
+      }
+    },
+    {
+      "m": 32,
+      "k": 5120,
+      "n": 3200,
+      "dtype_a": "bfloat8_b",
+      "dtype_b": "bfloat8_b",
+      "dtype_c": "bfloat8_b",
+      "bfp8_pack_precise": true,
+      "fp32_dest_acc_en": false,
+      "math_fidelity": "HiFi2",
+      "packer_l1_acc": true,
+      "dst_full_sync_en": false,
+      "program_config": {
+        "cores_per_bank": 2,
+        "block_k": 2
+      }
+    },
+    {
+      "m": 32,
+      "k": 5120,
+      "n": 19008,
+      "dtype_a": "bfloat16",
+      "dtype_b": "bfloat16",
+      "dtype_c": "bfloat16",
+      "fp32_dest_acc_en": false,
+      "math_fidelity": "HiFi2",
+      "packer_l1_acc": true,
+      "dst_full_sync_en": false,
+      "bfp8_pack_precise": false,
+      "program_config": {
+        "worker_count": 60,
+        "block_k": 2,
+        "k_partitions": 1,
+        "block_n": 4
+      }
+    },
+    {
+      "m": 32,
+      "k": 5120,
+      "n": 19008,
+      "dtype_a": "bfloat8_b",
+      "dtype_b": "bfloat8_b",
+      "dtype_c": "bfloat8_b",
+      "bfp8_pack_precise": true,
+      "fp32_dest_acc_en": false,
+      "math_fidelity": "HiFi2",
+      "packer_l1_acc": true,
+      "dst_full_sync_en": false,
+      "program_config": {
+        "cores_per_bank": 4,
+        "block_k": 1
+      }
+    },
+    {
+      "m": 32,
+      "k": 8192,
+      "n": 1024,
+      "dtype_a": "bfloat8_b",
+      "dtype_b": "bfloat8_b",
+      "dtype_c": "bfloat8_b",
+      "bfp8_pack_precise": true,
+      "fp32_dest_acc_en": true,
+      "math_fidelity": "HiFi2",
+      "packer_l1_acc": true,
+      "dst_full_sync_en": false,
+      "program_config": {
+        "cores_per_bank": 1,
+        "block_k": 4
+      }
+    },
+    {
+      "m": 32,
+      "k": 8192,
+      "n": 1280,
+      "dtype_a": "bfloat8_b",
+      "dtype_b": "bfloat8_b",
+      "dtype_c": "bfloat8_b",
+      "bfp8_pack_precise": true,
+      "fp32_dest_acc_en": true,
+      "math_fidelity": "HiFi2",
+      "packer_l1_acc": true,
+      "dst_full_sync_en": false,
+      "program_config": {
+        "cores_per_bank": 2,
+        "block_k": 8
+      }
+    },
+    {
+      "m": 32,
+      "k": 8192,
+      "n": 3072,
+      "dtype_a": "bfloat8_b",
+      "dtype_b": "bfloat8_b",
+      "dtype_c": "bfloat8_b",
+      "bfp8_pack_precise": true,
+      "fp32_dest_acc_en": false,
+      "math_fidelity": "HiFi2",
+      "packer_l1_acc": true,
+      "dst_full_sync_en": false,
+      "program_config": {
+        "cores_per_bank": 1,
+        "block_k": 8
+      }
+    },
+    {
+      "m": 32,
+      "k": 8192,
+      "n": 3584,
+      "dtype_a": "bfloat8_b",
+      "dtype_b": "bfloat8_b",
+      "dtype_c": "bfloat8_b",
+      "bfp8_pack_precise": true,
+      "fp32_dest_acc_en": false,
+      "math_fidelity": "HiFi2",
+      "packer_l1_acc": true,
+      "dst_full_sync_en": false,
+      "program_config": {
+        "cores_per_bank": 2,
+        "block_k": 1
+      }
+    },
+    {
+      "m": 32,
+      "k": 8192,
+      "n": 4096,
+      "dtype_a": "bfloat8_b",
+      "dtype_b": "bfloat8_b",
+      "dtype_c": "bfloat8_b",
+      "bfp8_pack_precise": true,
+      "fp32_dest_acc_en": false,
+      "math_fidelity": "HiFi2",
+      "packer_l1_acc": true,
+      "dst_full_sync_en": false,
+      "program_config": {
+        "cores_per_bank": 1,
+        "block_k": 16
+      }
+    },
+    {
+      "m": 32,
+      "k": 8192,
+      "n": 16032,
+      "dtype_a": "bfloat8_b",
+      "dtype_b": "bfloat8_b",
+      "dtype_c": "bfloat8_b",
+      "bfp8_pack_precise": true,
+      "fp32_dest_acc_en": false,
+      "math_fidelity": "HiFi2",
+      "packer_l1_acc": true,
+      "dst_full_sync_en": false,
+      "program_config": {
+        "cores_per_bank": 4,
+        "block_k": 1
+      }
+    },
+    {
+      "m": 32,
+      "k": 18944,
+      "n": 3584,
+      "dtype_a": "bfloat8_b",
+      "dtype_b": "bfloat8_b",
+      "dtype_c": "bfloat8_b",
+      "bfp8_pack_precise": true,
+      "fp32_dest_acc_en": false,
+      "math_fidelity": "HiFi2",
+      "packer_l1_acc": true,
+      "dst_full_sync_en": false,
+      "program_config": {
+        "cores_per_bank": 1,
+        "block_k": 4
+      }
+    },
+    {
+      "m": 32,
+      "k": 2048,
+      "n": 3072,
+      "dtype_a": "bfloat16",
+      "dtype_b": "bfloat16",
+      "dtype_c": "bfloat16",
+      "fp32_dest_acc_en": true,
+      "math_fidelity": "HiFi2",
+      "packer_l1_acc": true,
+      "dst_full_sync_en": false,
+      "bfp8_pack_precise": false,
+      "program_config": {
+        "worker_count": 36,
+        "block_k": 4,
+        "k_partitions": 1,
+        "block_n": 3
+      }
+    },
+    {
+      "m": 32,
+      "k": 2048,
+      "n": 2048,
+      "dtype_a": "bfloat16",
+      "dtype_b": "bfloat16",
+      "dtype_c": "bfloat16",
+      "fp32_dest_acc_en": true,
+      "math_fidelity": "HiFi2",
+      "packer_l1_acc": true,
+      "dst_full_sync_en": false,
+      "bfp8_pack_precise": false,
+      "program_config": {
+        "worker_count": 48,
+        "block_k": 2,
+        "k_partitions": 1,
+        "block_n": 2
+      }
+    },
+    {
+      "m": 32,
+      "k": 2048,
+      "n": 8192,
+      "dtype_a": "bfloat16",
+      "dtype_b": "bfloat16",
+      "dtype_c": "bfloat16",
+      "fp32_dest_acc_en": false,
+      "math_fidelity": "HiFi2",
+      "packer_l1_acc": true,
+      "dst_full_sync_en": false,
+      "bfp8_pack_precise": false,
+      "program_config": {
+        "worker_count": 36,
+        "block_k": 4,
+        "k_partitions": 1,
+        "block_n": 4
+      }
+    },
+    {
+      "m": 32,
+      "k": 2048,
+      "n": 42752,
+      "dtype_a": "bfloat16",
+      "dtype_b": "bfloat16",
+      "dtype_c": "bfloat16",
+      "fp32_dest_acc_en": false,
+      "math_fidelity": "HiFi2",
+      "packer_l1_acc": true,
+      "dst_full_sync_en": false,
+      "bfp8_pack_precise": false,
+      "program_config": {
+        "worker_count": 48,
+        "block_k": 1,
+        "k_partitions": 1,
+        "block_n": 4
+      }
+    },
+    {
+      "m": 32,
+      "k": 8192,
+      "n": 2048,
+      "dtype_a": "bfloat16",
+      "dtype_b": "bfloat16",
+      "dtype_c": "bfloat16",
+      "fp32_dest_acc_en": false,
+      "math_fidelity": "HiFi2",
+      "packer_l1_acc": true,
+      "dst_full_sync_en": false,
+      "bfp8_pack_precise": false,
+      "program_config": {
+        "worker_count": 48,
+        "block_k": 2,
+        "k_partitions": 1,
+        "block_n": 2
+      }
+    },
+    {
+      "m": 32,
+      "k": 8192,
+      "n": 3072,
+      "dtype_a": "bfloat16",
+      "dtype_b": "bfloat16",
+      "dtype_c": "bfloat16",
+      "fp32_dest_acc_en": false,
+      "math_fidelity": "HiFi2",
+      "packer_l1_acc": true,
+      "dst_full_sync_en": false,
+      "bfp8_pack_precise": false,
+      "program_config": {
+        "worker_count": 36,
+        "block_k": 4,
+        "k_partitions": 1,
+        "block_n": 4
+      }
+    },
+    {
+      "m": 32,
+      "k": 3072,
+      "n": 3072,
+      "dtype_a": "bfloat16",
+      "dtype_b": "bfloat16",
+      "dtype_c": "bfloat16",
+      "fp32_dest_acc_en": true,
+      "math_fidelity": "HiFi2",
+      "packer_l1_acc": true,
+      "dst_full_sync_en": false,
+      "bfp8_pack_precise": false,
+      "program_config": {
+        "worker_count": 36,
+        "block_k": 4,
+        "k_partitions": 1,
+        "block_n": 3
+      }
+    },
+    {
+      "m": 32,
+      "k": 3072,
+      "n": 5120,
+      "dtype_a": "bfloat16",
+      "dtype_b": "bfloat16",
+      "dtype_c": "bfloat16",
+      "fp32_dest_acc_en": true,
+      "math_fidelity": "HiFi2",
+      "packer_l1_acc": true,
+      "dst_full_sync_en": false,
+      "bfp8_pack_precise": false,
+      "program_config": {
+        "worker_count": 60,
+        "block_k": 2,
+        "k_partitions": 1,
+        "block_n": 3
+      }
+    },
+    {
+      "m": 32,
+      "k": 3072,
+      "n": 8192,
+      "dtype_a": "bfloat16",
+      "dtype_b": "bfloat16",
+      "dtype_c": "bfloat16",
+      "fp32_dest_acc_en": false,
+      "math_fidelity": "HiFi2",
+      "packer_l1_acc": true,
+      "dst_full_sync_en": false,
+      "bfp8_pack_precise": false,
+      "program_config": {
+        "worker_count": 48,
+        "block_k": 2,
+        "k_partitions": 1,
+        "block_n": 3
+      }
+    },
+    {
+      "m": 32,
+      "k": 3072,
+      "n": 32064,
+      "dtype_a": "bfloat16",
+      "dtype_b": "bfloat16",
+      "dtype_c": "bfloat16",
+      "fp32_dest_acc_en": false,
+      "math_fidelity": "HiFi2",
+      "packer_l1_acc": true,
+      "dst_full_sync_en": false,
+      "bfp8_pack_precise": false,
+      "program_config": {
+        "worker_count": 36,
+        "block_k": 2,
+        "k_partitions": 1,
+        "block_n": 8
+      }
+    },
+    {
+      "m": 32,
+      "k": 5120,
+      "n": 896,
+      "dtype_a": "bfloat16",
+      "dtype_b": "bfloat16",
+      "dtype_c": "bfloat16",
+      "fp32_dest_acc_en": true,
+      "math_fidelity": "HiFi2",
+      "packer_l1_acc": true,
+      "dst_full_sync_en": false,
+      "bfp8_pack_precise": false,
+      "program_config": {
+        "worker_count": 60,
+        "block_k": 1,
+        "k_partitions": 1,
+        "block_n": 2
+      }
+    },
+    {
+      "m": 32,
+      "k": 640,
+      "n": 5120,
+      "dtype_a": "bfloat16",
+      "dtype_b": "bfloat16",
+      "dtype_c": "bfloat16",
+      "fp32_dest_acc_en": true,
+      "math_fidelity": "HiFi2",
+      "packer_l1_acc": true,
+      "dst_full_sync_en": false,
+      "bfp8_pack_precise": false,
+      "program_config": {
+        "worker_count": 48,
+        "block_k": 2,
+        "k_partitions": 1,
+        "block_n": 3
+      }
+    },
+    {
+      "m": 32,
+      "k": 5120,
+      "n": 2176,
+      "dtype_a": "bfloat16",
+      "dtype_b": "bfloat16",
+      "dtype_c": "bfloat16",
+      "fp32_dest_acc_en": false,
+      "math_fidelity": "HiFi2",
+      "packer_l1_acc": true,
+      "dst_full_sync_en": false,
+      "bfp8_pack_precise": false,
+      "program_config": {
+        "worker_count": 24,
+        "block_k": 4,
+        "k_partitions": 1,
+        "block_n": 4
+      }
+    },
+    {
+      "m": 32,
+      "k": 2176,
+      "n": 5120,
+      "dtype_a": "bfloat16",
+      "dtype_b": "bfloat16",
+      "dtype_c": "bfloat16",
+      "fp32_dest_acc_en": false,
+      "math_fidelity": "HiFi2",
+      "packer_l1_acc": true,
+      "dst_full_sync_en": false,
+      "bfp8_pack_precise": false,
+      "program_config": {
+        "worker_count": 48,
+        "block_k": 4,
+        "k_partitions": 1,
+        "block_n": 2
+      }
+    },
+    {
+      "m": 32,
+      "k": 3072,
+      "n": 2560,
+      "dtype_a": "bfloat16",
+      "dtype_b": "bfloat16",
+      "dtype_c": "bfloat16",
+      "fp32_dest_acc_en": true,
+      "math_fidelity": "HiFi2",
+      "packer_l1_acc": true,
+      "dst_full_sync_en": false,
+      "bfp8_pack_precise": false,
+      "program_config": {
+        "worker_count": 48,
+        "block_k": 2,
+        "k_partitions": 1,
+        "block_n": 2
+      }
+    },
+    {
+      "m": 32,
+      "k": 1536,
+      "n": 3072,
+      "dtype_a": "bfloat16",
+      "dtype_b": "bfloat16",
+      "dtype_c": "bfloat16",
+      "fp32_dest_acc_en": true,
+      "math_fidelity": "HiFi2",
+      "packer_l1_acc": true,
+      "dst_full_sync_en": false,
+      "bfp8_pack_precise": false,
+      "program_config": {
+        "worker_count": 64,
+        "block_k": 4,
+        "k_partitions": 1,
+        "block_n": 2
+      }
+    },
+    {
+      "m": 32,
+      "k": 3072,
+      "n": 4096,
+      "dtype_a": "bfloat16",
+      "dtype_b": "bfloat16",
+      "dtype_c": "bfloat16",
+      "fp32_dest_acc_en": false,
+      "math_fidelity": "HiFi2",
+      "packer_l1_acc": true,
+      "dst_full_sync_en": false,
+      "bfp8_pack_precise": false,
+      "program_config": {
+        "worker_count": 48,
+        "block_k": 2,
+        "k_partitions": 1,
+        "block_n": 3
+      }
+    },
+    {
+      "m": 32,
+      "k": 4096,
+      "n": 3072,
+      "dtype_a": "bfloat16",
+      "dtype_b": "bfloat16",
+      "dtype_c": "bfloat16",
+      "fp32_dest_acc_en": false,
+      "math_fidelity": "HiFi2",
+      "packer_l1_acc": true,
+      "dst_full_sync_en": false,
+      "bfp8_pack_precise": false,
+      "program_config": {
+        "worker_count": 60,
+        "block_k": 3,
+        "k_partitions": 1,
+        "block_n": 2
+      }
+    }
+  ]
+}
