@@ -1,0 +1,1461 @@
+{
+  "schema_version": 2,
+  "arch": "wormhole_b0",
+  "compute_grid": [
+    8,
+    8
+  ],
+  "bank_count": 12,
+  "rows": [
+    {
+      "batch_size": 1,
+      "query_heads": 32,
+      "kv_heads": 8,
+      "head_dim": 64,
+      "capacity": 2048,
+      "kv_dtype": "bfloat16",
+      "query_dtype": "bfloat16",
+      "output_dtype": "bfloat16",
+      "math_fidelity": "HiFi2",
+      "fp32_dest_acc_en": false,
+      "dst_full_sync_en": false,
+      "exp_approx_mode": false,
+      "program_config": {
+        "sequence_worker_limit": 32,
+        "kv_chunk_size": 512
+      }
+    },
+    {
+      "batch_size": 1,
+      "query_heads": 32,
+      "kv_heads": 8,
+      "head_dim": 64,
+      "capacity": 8192,
+      "kv_dtype": "bfloat16",
+      "query_dtype": "bfloat16",
+      "output_dtype": "bfloat16",
+      "math_fidelity": "HiFi2",
+      "fp32_dest_acc_en": false,
+      "dst_full_sync_en": false,
+      "exp_approx_mode": false,
+      "program_config": {
+        "sequence_worker_limit": 64,
+        "kv_chunk_size": 128
+      }
+    },
+    {
+      "batch_size": 32,
+      "query_heads": 32,
+      "kv_heads": 8,
+      "head_dim": 64,
+      "capacity": 2048,
+      "kv_dtype": "bfloat16",
+      "query_dtype": "bfloat16",
+      "output_dtype": "bfloat16",
+      "math_fidelity": "HiFi2",
+      "fp32_dest_acc_en": false,
+      "dst_full_sync_en": false,
+      "exp_approx_mode": false,
+      "program_config": {
+        "sequence_worker_limit": 36,
+        "kv_chunk_size": 512
+      }
+    },
+    {
+      "batch_size": 32,
+      "query_heads": 32,
+      "kv_heads": 8,
+      "head_dim": 64,
+      "capacity": 8192,
+      "kv_dtype": "bfloat16",
+      "query_dtype": "bfloat16",
+      "output_dtype": "bfloat16",
+      "math_fidelity": "HiFi2",
+      "fp32_dest_acc_en": false,
+      "dst_full_sync_en": false,
+      "exp_approx_mode": false,
+      "program_config": {
+        "sequence_worker_limit": 36,
+        "kv_chunk_size": 512
+      }
+    },
+    {
+      "batch_size": 1,
+      "query_heads": 24,
+      "kv_heads": 8,
+      "head_dim": 128,
+      "capacity": 2048,
+      "kv_dtype": "bfloat16",
+      "query_dtype": "bfloat16",
+      "output_dtype": "bfloat16",
+      "math_fidelity": "HiFi2",
+      "fp32_dest_acc_en": false,
+      "dst_full_sync_en": false,
+      "exp_approx_mode": false,
+      "program_config": {
+        "sequence_worker_limit": 32,
+        "kv_chunk_size": 512
+      }
+    },
+    {
+      "batch_size": 1,
+      "query_heads": 24,
+      "kv_heads": 8,
+      "head_dim": 128,
+      "capacity": 8192,
+      "kv_dtype": "bfloat16",
+      "query_dtype": "bfloat16",
+      "output_dtype": "bfloat16",
+      "math_fidelity": "HiFi2",
+      "fp32_dest_acc_en": false,
+      "dst_full_sync_en": false,
+      "exp_approx_mode": false,
+      "program_config": {
+        "sequence_worker_limit": 24,
+        "kv_chunk_size": 128
+      }
+    },
+    {
+      "batch_size": 32,
+      "query_heads": 24,
+      "kv_heads": 8,
+      "head_dim": 128,
+      "capacity": 2048,
+      "kv_dtype": "bfloat16",
+      "query_dtype": "bfloat16",
+      "output_dtype": "bfloat16",
+      "math_fidelity": "HiFi2",
+      "fp32_dest_acc_en": false,
+      "dst_full_sync_en": false,
+      "exp_approx_mode": false,
+      "program_config": {
+        "sequence_worker_limit": 36,
+        "kv_chunk_size": 256
+      }
+    },
+    {
+      "batch_size": 32,
+      "query_heads": 24,
+      "kv_heads": 8,
+      "head_dim": 128,
+      "capacity": 8192,
+      "kv_dtype": "bfloat16",
+      "query_dtype": "bfloat16",
+      "output_dtype": "bfloat16",
+      "math_fidelity": "HiFi2",
+      "fp32_dest_acc_en": false,
+      "dst_full_sync_en": false,
+      "exp_approx_mode": false,
+      "program_config": {
+        "sequence_worker_limit": 36,
+        "kv_chunk_size": 256
+      }
+    },
+    {
+      "batch_size": 1,
+      "query_heads": 5,
+      "kv_heads": 1,
+      "head_dim": 128,
+      "capacity": 2048,
+      "kv_dtype": "bfloat16",
+      "query_dtype": "bfloat16",
+      "output_dtype": "bfloat16",
+      "math_fidelity": "HiFi2",
+      "fp32_dest_acc_en": false,
+      "dst_full_sync_en": false,
+      "exp_approx_mode": false,
+      "program_config": {
+        "sequence_worker_limit": 8,
+        "kv_chunk_size": 256
+      }
+    },
+    {
+      "batch_size": 1,
+      "query_heads": 5,
+      "kv_heads": 1,
+      "head_dim": 128,
+      "capacity": 8192,
+      "kv_dtype": "bfloat16",
+      "query_dtype": "bfloat16",
+      "output_dtype": "bfloat16",
+      "math_fidelity": "HiFi2",
+      "fp32_dest_acc_en": false,
+      "dst_full_sync_en": false,
+      "exp_approx_mode": false,
+      "program_config": {
+        "sequence_worker_limit": 32,
+        "kv_chunk_size": 256
+      }
+    },
+    {
+      "batch_size": 32,
+      "query_heads": 5,
+      "kv_heads": 1,
+      "head_dim": 128,
+      "capacity": 2048,
+      "kv_dtype": "bfloat16",
+      "query_dtype": "bfloat16",
+      "output_dtype": "bfloat16",
+      "math_fidelity": "HiFi2",
+      "fp32_dest_acc_en": false,
+      "dst_full_sync_en": false,
+      "exp_approx_mode": false,
+      "program_config": {
+        "sequence_worker_limit": 32,
+        "kv_chunk_size": 256
+      }
+    },
+    {
+      "batch_size": 32,
+      "query_heads": 5,
+      "kv_heads": 1,
+      "head_dim": 128,
+      "capacity": 8192,
+      "kv_dtype": "bfloat16",
+      "query_dtype": "bfloat16",
+      "output_dtype": "bfloat16",
+      "math_fidelity": "HiFi2",
+      "fp32_dest_acc_en": false,
+      "dst_full_sync_en": false,
+      "exp_approx_mode": false,
+      "program_config": {
+        "sequence_worker_limit": 36,
+        "kv_chunk_size": 256
+      }
+    },
+    {
+      "batch_size": 1,
+      "query_heads": 8,
+      "kv_heads": 1,
+      "head_dim": 128,
+      "capacity": 2048,
+      "kv_dtype": "bfloat16",
+      "query_dtype": "bfloat16",
+      "output_dtype": "bfloat16",
+      "math_fidelity": "HiFi2",
+      "fp32_dest_acc_en": false,
+      "dst_full_sync_en": false,
+      "exp_approx_mode": false,
+      "program_config": {
+        "sequence_worker_limit": 8,
+        "kv_chunk_size": 256
+      }
+    },
+    {
+      "batch_size": 1,
+      "query_heads": 8,
+      "kv_heads": 1,
+      "head_dim": 128,
+      "capacity": 8192,
+      "kv_dtype": "bfloat16",
+      "query_dtype": "bfloat16",
+      "output_dtype": "bfloat16",
+      "math_fidelity": "HiFi2",
+      "fp32_dest_acc_en": false,
+      "dst_full_sync_en": false,
+      "exp_approx_mode": false,
+      "program_config": {
+        "sequence_worker_limit": 24,
+        "kv_chunk_size": 128
+      }
+    },
+    {
+      "batch_size": 32,
+      "query_heads": 8,
+      "kv_heads": 1,
+      "head_dim": 128,
+      "capacity": 2048,
+      "kv_dtype": "bfloat16",
+      "query_dtype": "bfloat16",
+      "output_dtype": "bfloat16",
+      "math_fidelity": "HiFi2",
+      "fp32_dest_acc_en": false,
+      "dst_full_sync_en": false,
+      "exp_approx_mode": false,
+      "program_config": {
+        "sequence_worker_limit": 36,
+        "kv_chunk_size": 256
+      }
+    },
+    {
+      "batch_size": 32,
+      "query_heads": 8,
+      "kv_heads": 1,
+      "head_dim": 128,
+      "capacity": 8192,
+      "kv_dtype": "bfloat16",
+      "query_dtype": "bfloat16",
+      "output_dtype": "bfloat16",
+      "math_fidelity": "HiFi2",
+      "fp32_dest_acc_en": false,
+      "dst_full_sync_en": false,
+      "exp_approx_mode": false,
+      "program_config": {
+        "sequence_worker_limit": 36,
+        "kv_chunk_size": 512
+      }
+    },
+    {
+      "batch_size": 1,
+      "query_heads": 32,
+      "kv_heads": 8,
+      "head_dim": 64,
+      "capacity": 1536,
+      "kv_dtype": "bfloat16",
+      "query_dtype": "bfloat16",
+      "output_dtype": "bfloat16",
+      "math_fidelity": "HiFi2",
+      "fp32_dest_acc_en": false,
+      "dst_full_sync_en": false,
+      "exp_approx_mode": false,
+      "program_config": {
+        "sequence_worker_limit": 24,
+        "kv_chunk_size": 512
+      }
+    },
+    {
+      "batch_size": 1,
+      "query_heads": 32,
+      "kv_heads": 8,
+      "head_dim": 64,
+      "capacity": 8320,
+      "kv_dtype": "bfloat16",
+      "query_dtype": "bfloat16",
+      "output_dtype": "bfloat16",
+      "math_fidelity": "HiFi2",
+      "fp32_dest_acc_en": false,
+      "dst_full_sync_en": false,
+      "exp_approx_mode": false,
+      "program_config": {
+        "sequence_worker_limit": 48,
+        "kv_chunk_size": 128
+      }
+    },
+    {
+      "batch_size": 32,
+      "query_heads": 32,
+      "kv_heads": 8,
+      "head_dim": 64,
+      "capacity": 1152,
+      "kv_dtype": "bfloat16",
+      "query_dtype": "bfloat16",
+      "output_dtype": "bfloat16",
+      "math_fidelity": "HiFi2",
+      "fp32_dest_acc_en": false,
+      "dst_full_sync_en": false,
+      "exp_approx_mode": false,
+      "program_config": {
+        "kv_chunk_size": 128
+      }
+    },
+    {
+      "batch_size": 32,
+      "query_heads": 32,
+      "kv_heads": 8,
+      "head_dim": 64,
+      "capacity": 8320,
+      "kv_dtype": "bfloat16",
+      "query_dtype": "bfloat16",
+      "output_dtype": "bfloat16",
+      "math_fidelity": "HiFi2",
+      "fp32_dest_acc_en": false,
+      "dst_full_sync_en": false,
+      "exp_approx_mode": false,
+      "program_config": {
+        "kv_chunk_size": 128
+      }
+    },
+    {
+      "batch_size": 1,
+      "query_heads": 24,
+      "kv_heads": 8,
+      "head_dim": 128,
+      "capacity": 1536,
+      "kv_dtype": "bfloat16",
+      "query_dtype": "bfloat16",
+      "output_dtype": "bfloat16",
+      "math_fidelity": "HiFi2",
+      "fp32_dest_acc_en": false,
+      "dst_full_sync_en": false,
+      "exp_approx_mode": false,
+      "program_config": {
+        "sequence_worker_limit": 24,
+        "kv_chunk_size": 128
+      }
+    },
+    {
+      "batch_size": 1,
+      "query_heads": 24,
+      "kv_heads": 8,
+      "head_dim": 128,
+      "capacity": 8320,
+      "kv_dtype": "bfloat16",
+      "query_dtype": "bfloat16",
+      "output_dtype": "bfloat16",
+      "math_fidelity": "HiFi2",
+      "fp32_dest_acc_en": false,
+      "dst_full_sync_en": false,
+      "exp_approx_mode": false,
+      "program_config": {
+        "sequence_worker_limit": 48,
+        "kv_chunk_size": 128
+      }
+    },
+    {
+      "batch_size": 32,
+      "query_heads": 24,
+      "kv_heads": 8,
+      "head_dim": 128,
+      "capacity": 1152,
+      "kv_dtype": "bfloat16",
+      "query_dtype": "bfloat16",
+      "output_dtype": "bfloat16",
+      "math_fidelity": "HiFi2",
+      "fp32_dest_acc_en": false,
+      "dst_full_sync_en": false,
+      "exp_approx_mode": false,
+      "program_config": {
+        "kv_chunk_size": 128
+      }
+    },
+    {
+      "batch_size": 32,
+      "query_heads": 24,
+      "kv_heads": 8,
+      "head_dim": 128,
+      "capacity": 8320,
+      "kv_dtype": "bfloat16",
+      "query_dtype": "bfloat16",
+      "output_dtype": "bfloat16",
+      "math_fidelity": "HiFi2",
+      "fp32_dest_acc_en": false,
+      "dst_full_sync_en": false,
+      "exp_approx_mode": false,
+      "program_config": {
+        "kv_chunk_size": 128
+      }
+    },
+    {
+      "batch_size": 1,
+      "query_heads": 5,
+      "kv_heads": 1,
+      "head_dim": 128,
+      "capacity": 1536,
+      "kv_dtype": "bfloat16",
+      "query_dtype": "bfloat16",
+      "output_dtype": "bfloat16",
+      "math_fidelity": "HiFi2",
+      "fp32_dest_acc_en": false,
+      "dst_full_sync_en": false,
+      "exp_approx_mode": false,
+      "program_config": {
+        "sequence_worker_limit": 6,
+        "kv_chunk_size": 256
+      }
+    },
+    {
+      "batch_size": 1,
+      "query_heads": 5,
+      "kv_heads": 1,
+      "head_dim": 128,
+      "capacity": 8320,
+      "kv_dtype": "bfloat16",
+      "query_dtype": "bfloat16",
+      "output_dtype": "bfloat16",
+      "math_fidelity": "HiFi2",
+      "fp32_dest_acc_en": false,
+      "dst_full_sync_en": false,
+      "exp_approx_mode": false,
+      "program_config": {
+        "sequence_worker_limit": 24,
+        "kv_chunk_size": 128
+      }
+    },
+    {
+      "batch_size": 32,
+      "query_heads": 5,
+      "kv_heads": 1,
+      "head_dim": 128,
+      "capacity": 1152,
+      "kv_dtype": "bfloat16",
+      "query_dtype": "bfloat16",
+      "output_dtype": "bfloat16",
+      "math_fidelity": "HiFi2",
+      "fp32_dest_acc_en": false,
+      "dst_full_sync_en": false,
+      "exp_approx_mode": false,
+      "program_config": {
+        "kv_chunk_size": 128
+      }
+    },
+    {
+      "batch_size": 32,
+      "query_heads": 5,
+      "kv_heads": 1,
+      "head_dim": 128,
+      "capacity": 8320,
+      "kv_dtype": "bfloat16",
+      "query_dtype": "bfloat16",
+      "output_dtype": "bfloat16",
+      "math_fidelity": "HiFi2",
+      "fp32_dest_acc_en": false,
+      "dst_full_sync_en": false,
+      "exp_approx_mode": false,
+      "program_config": {
+        "kv_chunk_size": 128
+      }
+    },
+    {
+      "batch_size": 1,
+      "query_heads": 8,
+      "kv_heads": 1,
+      "head_dim": 128,
+      "capacity": 1536,
+      "kv_dtype": "bfloat16",
+      "query_dtype": "bfloat16",
+      "output_dtype": "bfloat16",
+      "math_fidelity": "HiFi2",
+      "fp32_dest_acc_en": false,
+      "dst_full_sync_en": false,
+      "exp_approx_mode": false,
+      "program_config": {
+        "sequence_worker_limit": 6,
+        "kv_chunk_size": 256
+      }
+    },
+    {
+      "batch_size": 1,
+      "query_heads": 8,
+      "kv_heads": 1,
+      "head_dim": 128,
+      "capacity": 8320,
+      "kv_dtype": "bfloat16",
+      "query_dtype": "bfloat16",
+      "output_dtype": "bfloat16",
+      "math_fidelity": "HiFi2",
+      "fp32_dest_acc_en": false,
+      "dst_full_sync_en": false,
+      "exp_approx_mode": false,
+      "program_config": {
+        "sequence_worker_limit": 24,
+        "kv_chunk_size": 128
+      }
+    },
+    {
+      "batch_size": 32,
+      "query_heads": 8,
+      "kv_heads": 1,
+      "head_dim": 128,
+      "capacity": 1152,
+      "kv_dtype": "bfloat16",
+      "query_dtype": "bfloat16",
+      "output_dtype": "bfloat16",
+      "math_fidelity": "HiFi2",
+      "fp32_dest_acc_en": false,
+      "dst_full_sync_en": false,
+      "exp_approx_mode": false,
+      "program_config": {
+        "kv_chunk_size": 128
+      }
+    },
+    {
+      "batch_size": 32,
+      "query_heads": 8,
+      "kv_heads": 1,
+      "head_dim": 128,
+      "capacity": 8320,
+      "kv_dtype": "bfloat16",
+      "query_dtype": "bfloat16",
+      "output_dtype": "bfloat16",
+      "math_fidelity": "HiFi2",
+      "fp32_dest_acc_en": false,
+      "dst_full_sync_en": false,
+      "exp_approx_mode": false,
+      "program_config": {
+        "kv_chunk_size": 128
+      }
+    },
+    {
+      "batch_size": 1,
+      "query_heads": 32,
+      "kv_heads": 8,
+      "head_dim": 64,
+      "capacity": 8704,
+      "kv_dtype": "bfloat16",
+      "query_dtype": "bfloat16",
+      "output_dtype": "bfloat16",
+      "math_fidelity": "HiFi2",
+      "fp32_dest_acc_en": false,
+      "dst_full_sync_en": false,
+      "exp_approx_mode": false,
+      "program_config": {
+        "sequence_worker_limit": 48,
+        "kv_chunk_size": 256
+      }
+    },
+    {
+      "batch_size": 1,
+      "query_heads": 32,
+      "kv_heads": 8,
+      "head_dim": 64,
+      "capacity": 33280,
+      "kv_dtype": "bfloat16",
+      "query_dtype": "bfloat16",
+      "output_dtype": "bfloat16",
+      "math_fidelity": "HiFi2",
+      "fp32_dest_acc_en": false,
+      "dst_full_sync_en": false,
+      "exp_approx_mode": false,
+      "program_config": {
+        "sequence_worker_limit": 60,
+        "kv_chunk_size": 256
+      }
+    },
+    {
+      "batch_size": 32,
+      "query_heads": 32,
+      "kv_heads": 8,
+      "head_dim": 64,
+      "capacity": 1536,
+      "kv_dtype": "bfloat16",
+      "query_dtype": "bfloat16",
+      "output_dtype": "bfloat16",
+      "math_fidelity": "HiFi2",
+      "fp32_dest_acc_en": false,
+      "dst_full_sync_en": false,
+      "exp_approx_mode": false,
+      "program_config": {
+        "sequence_worker_limit": 64,
+        "kv_chunk_size": 128
+      }
+    },
+    {
+      "batch_size": 32,
+      "query_heads": 32,
+      "kv_heads": 8,
+      "head_dim": 64,
+      "capacity": 8704,
+      "kv_dtype": "bfloat16",
+      "query_dtype": "bfloat16",
+      "output_dtype": "bfloat16",
+      "math_fidelity": "HiFi2",
+      "fp32_dest_acc_en": false,
+      "dst_full_sync_en": false,
+      "exp_approx_mode": false,
+      "program_config": {
+        "sequence_worker_limit": 48,
+        "kv_chunk_size": 128
+      }
+    },
+    {
+      "batch_size": 32,
+      "query_heads": 32,
+      "kv_heads": 8,
+      "head_dim": 64,
+      "capacity": 33280,
+      "kv_dtype": "bfloat16",
+      "query_dtype": "bfloat16",
+      "output_dtype": "bfloat16",
+      "math_fidelity": "HiFi2",
+      "fp32_dest_acc_en": false,
+      "dst_full_sync_en": false,
+      "exp_approx_mode": false,
+      "program_config": {
+        "sequence_worker_limit": 48,
+        "kv_chunk_size": 128
+      }
+    },
+    {
+      "batch_size": 1,
+      "query_heads": 24,
+      "kv_heads": 8,
+      "head_dim": 128,
+      "capacity": 8704,
+      "kv_dtype": "bfloat16",
+      "query_dtype": "bfloat16",
+      "output_dtype": "bfloat16",
+      "math_fidelity": "HiFi2",
+      "fp32_dest_acc_en": false,
+      "dst_full_sync_en": false,
+      "exp_approx_mode": false,
+      "program_config": {
+        "sequence_worker_limit": 48,
+        "kv_chunk_size": 128
+      }
+    },
+    {
+      "batch_size": 1,
+      "query_heads": 24,
+      "kv_heads": 8,
+      "head_dim": 128,
+      "capacity": 33280,
+      "kv_dtype": "bfloat16",
+      "query_dtype": "bfloat16",
+      "output_dtype": "bfloat16",
+      "math_fidelity": "HiFi2",
+      "fp32_dest_acc_en": false,
+      "dst_full_sync_en": false,
+      "exp_approx_mode": false,
+      "program_config": {
+        "sequence_worker_limit": 36,
+        "kv_chunk_size": 256
+      }
+    },
+    {
+      "batch_size": 32,
+      "query_heads": 24,
+      "kv_heads": 8,
+      "head_dim": 128,
+      "capacity": 1536,
+      "kv_dtype": "bfloat16",
+      "query_dtype": "bfloat16",
+      "output_dtype": "bfloat16",
+      "math_fidelity": "HiFi2",
+      "fp32_dest_acc_en": false,
+      "dst_full_sync_en": false,
+      "exp_approx_mode": false,
+      "program_config": {
+        "sequence_worker_limit": 60,
+        "kv_chunk_size": 128
+      }
+    },
+    {
+      "batch_size": 32,
+      "query_heads": 24,
+      "kv_heads": 8,
+      "head_dim": 128,
+      "capacity": 8704,
+      "kv_dtype": "bfloat16",
+      "query_dtype": "bfloat16",
+      "output_dtype": "bfloat16",
+      "math_fidelity": "HiFi2",
+      "fp32_dest_acc_en": false,
+      "dst_full_sync_en": false,
+      "exp_approx_mode": false,
+      "program_config": {
+        "sequence_worker_limit": 36,
+        "kv_chunk_size": 256
+      }
+    },
+    {
+      "batch_size": 32,
+      "query_heads": 24,
+      "kv_heads": 8,
+      "head_dim": 128,
+      "capacity": 33280,
+      "kv_dtype": "bfloat16",
+      "query_dtype": "bfloat16",
+      "output_dtype": "bfloat16",
+      "math_fidelity": "HiFi2",
+      "fp32_dest_acc_en": false,
+      "dst_full_sync_en": false,
+      "exp_approx_mode": false,
+      "program_config": {
+        "sequence_worker_limit": 36,
+        "kv_chunk_size": 256
+      }
+    },
+    {
+      "batch_size": 1,
+      "query_heads": 5,
+      "kv_heads": 1,
+      "head_dim": 128,
+      "capacity": 8704,
+      "kv_dtype": "bfloat16",
+      "query_dtype": "bfloat16",
+      "output_dtype": "bfloat16",
+      "math_fidelity": "HiFi2",
+      "fp32_dest_acc_en": false,
+      "dst_full_sync_en": false,
+      "exp_approx_mode": false,
+      "program_config": {
+        "sequence_worker_limit": 24,
+        "kv_chunk_size": 256
+      }
+    },
+    {
+      "batch_size": 1,
+      "query_heads": 5,
+      "kv_heads": 1,
+      "head_dim": 128,
+      "capacity": 33280,
+      "kv_dtype": "bfloat16",
+      "query_dtype": "bfloat16",
+      "output_dtype": "bfloat16",
+      "math_fidelity": "HiFi2",
+      "fp32_dest_acc_en": false,
+      "dst_full_sync_en": false,
+      "exp_approx_mode": false,
+      "program_config": {
+        "sequence_worker_limit": 24,
+        "kv_chunk_size": 128
+      }
+    },
+    {
+      "batch_size": 32,
+      "query_heads": 5,
+      "kv_heads": 1,
+      "head_dim": 128,
+      "capacity": 1536,
+      "kv_dtype": "bfloat16",
+      "query_dtype": "bfloat16",
+      "output_dtype": "bfloat16",
+      "math_fidelity": "HiFi2",
+      "fp32_dest_acc_en": false,
+      "dst_full_sync_en": false,
+      "exp_approx_mode": false,
+      "program_config": {
+        "sequence_worker_limit": 64,
+        "kv_chunk_size": 128
+      }
+    },
+    {
+      "batch_size": 32,
+      "query_heads": 5,
+      "kv_heads": 1,
+      "head_dim": 128,
+      "capacity": 8704,
+      "kv_dtype": "bfloat16",
+      "query_dtype": "bfloat16",
+      "output_dtype": "bfloat16",
+      "math_fidelity": "HiFi2",
+      "fp32_dest_acc_en": false,
+      "dst_full_sync_en": false,
+      "exp_approx_mode": false,
+      "program_config": {
+        "sequence_worker_limit": 36,
+        "kv_chunk_size": 256
+      }
+    },
+    {
+      "batch_size": 32,
+      "query_heads": 5,
+      "kv_heads": 1,
+      "head_dim": 128,
+      "capacity": 33280,
+      "kv_dtype": "bfloat16",
+      "query_dtype": "bfloat16",
+      "output_dtype": "bfloat16",
+      "math_fidelity": "HiFi2",
+      "fp32_dest_acc_en": false,
+      "dst_full_sync_en": false,
+      "exp_approx_mode": false,
+      "program_config": {
+        "sequence_worker_limit": 36,
+        "kv_chunk_size": 256
+      }
+    },
+    {
+      "batch_size": 1,
+      "query_heads": 8,
+      "kv_heads": 1,
+      "head_dim": 128,
+      "capacity": 8704,
+      "kv_dtype": "bfloat16",
+      "query_dtype": "bfloat16",
+      "output_dtype": "bfloat16",
+      "math_fidelity": "HiFi2",
+      "fp32_dest_acc_en": false,
+      "dst_full_sync_en": false,
+      "exp_approx_mode": false,
+      "program_config": {
+        "sequence_worker_limit": 24,
+        "kv_chunk_size": 256
+      }
+    },
+    {
+      "batch_size": 1,
+      "query_heads": 8,
+      "kv_heads": 1,
+      "head_dim": 128,
+      "capacity": 33280,
+      "kv_dtype": "bfloat16",
+      "query_dtype": "bfloat16",
+      "output_dtype": "bfloat16",
+      "math_fidelity": "HiFi2",
+      "fp32_dest_acc_en": false,
+      "dst_full_sync_en": false,
+      "exp_approx_mode": false,
+      "program_config": {
+        "sequence_worker_limit": 24,
+        "kv_chunk_size": 256
+      }
+    },
+    {
+      "batch_size": 32,
+      "query_heads": 8,
+      "kv_heads": 1,
+      "head_dim": 128,
+      "capacity": 1536,
+      "kv_dtype": "bfloat16",
+      "query_dtype": "bfloat16",
+      "output_dtype": "bfloat16",
+      "math_fidelity": "HiFi2",
+      "fp32_dest_acc_en": false,
+      "dst_full_sync_en": false,
+      "exp_approx_mode": false,
+      "program_config": {
+        "sequence_worker_limit": 64,
+        "kv_chunk_size": 128
+      }
+    },
+    {
+      "batch_size": 32,
+      "query_heads": 8,
+      "kv_heads": 1,
+      "head_dim": 128,
+      "capacity": 8704,
+      "kv_dtype": "bfloat16",
+      "query_dtype": "bfloat16",
+      "output_dtype": "bfloat16",
+      "math_fidelity": "HiFi2",
+      "fp32_dest_acc_en": false,
+      "dst_full_sync_en": false,
+      "exp_approx_mode": false,
+      "program_config": {
+        "sequence_worker_limit": 36,
+        "kv_chunk_size": 256
+      }
+    },
+    {
+      "batch_size": 32,
+      "query_heads": 8,
+      "kv_heads": 1,
+      "head_dim": 128,
+      "capacity": 33280,
+      "kv_dtype": "bfloat16",
+      "query_dtype": "bfloat16",
+      "output_dtype": "bfloat16",
+      "math_fidelity": "HiFi2",
+      "fp32_dest_acc_en": false,
+      "dst_full_sync_en": false,
+      "exp_approx_mode": false,
+      "program_config": {
+        "sequence_worker_limit": 36,
+        "kv_chunk_size": 256
+      }
+    },
+    {
+      "batch_size": 32,
+      "query_heads": 32,
+      "kv_heads": 8,
+      "head_dim": 64,
+      "capacity": 2560,
+      "kv_dtype": "bfloat16",
+      "query_dtype": "bfloat16",
+      "output_dtype": "bfloat16",
+      "math_fidelity": "HiFi2",
+      "fp32_dest_acc_en": false,
+      "dst_full_sync_en": false,
+      "exp_approx_mode": false,
+      "program_config": {
+        "sequence_worker_limit": 48,
+        "kv_chunk_size": 128
+      }
+    },
+    {
+      "batch_size": 1,
+      "query_heads": 12,
+      "kv_heads": 4,
+      "head_dim": 128,
+      "capacity": 1536,
+      "kv_dtype": "bfloat16",
+      "query_dtype": "bfloat16",
+      "output_dtype": "bfloat16",
+      "math_fidelity": "HiFi2",
+      "fp32_dest_acc_en": false,
+      "dst_full_sync_en": false,
+      "exp_approx_mode": false,
+      "program_config": {
+        "sequence_worker_limit": 12,
+        "kv_chunk_size": 512
+      }
+    },
+    {
+      "batch_size": 1,
+      "query_heads": 12,
+      "kv_heads": 4,
+      "head_dim": 128,
+      "capacity": 8704,
+      "kv_dtype": "bfloat16",
+      "query_dtype": "bfloat16",
+      "output_dtype": "bfloat16",
+      "math_fidelity": "HiFi2",
+      "fp32_dest_acc_en": false,
+      "dst_full_sync_en": false,
+      "exp_approx_mode": false,
+      "program_config": {
+        "sequence_worker_limit": 36,
+        "kv_chunk_size": 128
+      }
+    },
+    {
+      "batch_size": 1,
+      "query_heads": 12,
+      "kv_heads": 4,
+      "head_dim": 128,
+      "capacity": 33280,
+      "kv_dtype": "bfloat16",
+      "query_dtype": "bfloat16",
+      "output_dtype": "bfloat16",
+      "math_fidelity": "HiFi2",
+      "fp32_dest_acc_en": false,
+      "dst_full_sync_en": false,
+      "exp_approx_mode": false,
+      "program_config": {
+        "sequence_worker_limit": 36,
+        "kv_chunk_size": 256
+      }
+    },
+    {
+      "batch_size": 32,
+      "query_heads": 12,
+      "kv_heads": 4,
+      "head_dim": 128,
+      "capacity": 1536,
+      "kv_dtype": "bfloat16",
+      "query_dtype": "bfloat16",
+      "output_dtype": "bfloat16",
+      "math_fidelity": "HiFi2",
+      "fp32_dest_acc_en": false,
+      "dst_full_sync_en": false,
+      "exp_approx_mode": false,
+      "program_config": {
+        "sequence_worker_limit": 64,
+        "kv_chunk_size": 128
+      }
+    },
+    {
+      "batch_size": 32,
+      "query_heads": 12,
+      "kv_heads": 4,
+      "head_dim": 128,
+      "capacity": 2560,
+      "kv_dtype": "bfloat16",
+      "query_dtype": "bfloat16",
+      "output_dtype": "bfloat16",
+      "math_fidelity": "HiFi2",
+      "fp32_dest_acc_en": false,
+      "dst_full_sync_en": false,
+      "exp_approx_mode": false,
+      "program_config": {
+        "sequence_worker_limit": 60,
+        "kv_chunk_size": 128
+      }
+    },
+    {
+      "batch_size": 32,
+      "query_heads": 5,
+      "kv_heads": 1,
+      "head_dim": 128,
+      "capacity": 2560,
+      "kv_dtype": "bfloat16",
+      "query_dtype": "bfloat16",
+      "output_dtype": "bfloat16",
+      "math_fidelity": "HiFi2",
+      "fp32_dest_acc_en": false,
+      "dst_full_sync_en": false,
+      "exp_approx_mode": false,
+      "program_config": {
+        "sequence_worker_limit": 64,
+        "kv_chunk_size": 128
+      }
+    },
+    {
+      "batch_size": 32,
+      "query_heads": 8,
+      "kv_heads": 1,
+      "head_dim": 128,
+      "capacity": 2560,
+      "kv_dtype": "bfloat16",
+      "query_dtype": "bfloat16",
+      "output_dtype": "bfloat16",
+      "math_fidelity": "HiFi2",
+      "fp32_dest_acc_en": false,
+      "dst_full_sync_en": false,
+      "exp_approx_mode": false,
+      "program_config": {
+        "sequence_worker_limit": 64,
+        "kv_chunk_size": 128
+      }
+    },
+    {
+      "batch_size": 1,
+      "query_heads": 32,
+      "kv_heads": 8,
+      "head_dim": 64,
+      "capacity": 1664,
+      "kv_dtype": "bfloat16",
+      "query_dtype": "bfloat16",
+      "output_dtype": "bfloat16",
+      "math_fidelity": "HiFi2",
+      "fp32_dest_acc_en": false,
+      "dst_full_sync_en": false,
+      "exp_approx_mode": false,
+      "program_config": {
+        "kv_chunk_size": 128,
+        "sequence_worker_limit": 48
+      }
+    },
+    {
+      "batch_size": 1,
+      "query_heads": 32,
+      "kv_heads": 8,
+      "head_dim": 64,
+      "capacity": 2688,
+      "kv_dtype": "bfloat16",
+      "query_dtype": "bfloat16",
+      "output_dtype": "bfloat16",
+      "math_fidelity": "HiFi2",
+      "fp32_dest_acc_en": false,
+      "dst_full_sync_en": false,
+      "exp_approx_mode": false,
+      "program_config": {
+        "kv_chunk_size": 128,
+        "sequence_worker_limit": 48
+      }
+    },
+    {
+      "batch_size": 32,
+      "query_heads": 32,
+      "kv_heads": 8,
+      "head_dim": 64,
+      "capacity": 1024,
+      "kv_dtype": "bfloat16",
+      "query_dtype": "bfloat16",
+      "output_dtype": "bfloat16",
+      "math_fidelity": "HiFi2",
+      "fp32_dest_acc_en": false,
+      "dst_full_sync_en": false,
+      "exp_approx_mode": false,
+      "program_config": {
+        "kv_chunk_size": 128,
+        "sequence_worker_limit": 48
+      }
+    },
+    {
+      "batch_size": 32,
+      "query_heads": 32,
+      "kv_heads": 8,
+      "head_dim": 64,
+      "capacity": 1664,
+      "kv_dtype": "bfloat16",
+      "query_dtype": "bfloat16",
+      "output_dtype": "bfloat16",
+      "math_fidelity": "HiFi2",
+      "fp32_dest_acc_en": false,
+      "dst_full_sync_en": false,
+      "exp_approx_mode": false,
+      "program_config": {
+        "kv_chunk_size": 128,
+        "sequence_worker_limit": 48
+      }
+    },
+    {
+      "batch_size": 32,
+      "query_heads": 32,
+      "kv_heads": 8,
+      "head_dim": 64,
+      "capacity": 2688,
+      "kv_dtype": "bfloat16",
+      "query_dtype": "bfloat16",
+      "output_dtype": "bfloat16",
+      "math_fidelity": "HiFi2",
+      "fp32_dest_acc_en": false,
+      "dst_full_sync_en": false,
+      "exp_approx_mode": false,
+      "program_config": {
+        "kv_chunk_size": 128,
+        "sequence_worker_limit": 48
+      }
+    },
+    {
+      "batch_size": 1,
+      "query_heads": 12,
+      "kv_heads": 4,
+      "head_dim": 128,
+      "capacity": 1664,
+      "kv_dtype": "bfloat16",
+      "query_dtype": "bfloat16",
+      "output_dtype": "bfloat16",
+      "math_fidelity": "HiFi2",
+      "fp32_dest_acc_en": false,
+      "dst_full_sync_en": false,
+      "exp_approx_mode": false,
+      "program_config": {
+        "kv_chunk_size": 128,
+        "sequence_worker_limit": 24
+      }
+    },
+    {
+      "batch_size": 1,
+      "query_heads": 12,
+      "kv_heads": 4,
+      "head_dim": 128,
+      "capacity": 2688,
+      "kv_dtype": "bfloat16",
+      "query_dtype": "bfloat16",
+      "output_dtype": "bfloat16",
+      "math_fidelity": "HiFi2",
+      "fp32_dest_acc_en": false,
+      "dst_full_sync_en": false,
+      "exp_approx_mode": false,
+      "program_config": {
+        "kv_chunk_size": 128,
+        "sequence_worker_limit": 24
+      }
+    },
+    {
+      "batch_size": 32,
+      "query_heads": 12,
+      "kv_heads": 4,
+      "head_dim": 128,
+      "capacity": 1024,
+      "kv_dtype": "bfloat16",
+      "query_dtype": "bfloat16",
+      "output_dtype": "bfloat16",
+      "math_fidelity": "HiFi2",
+      "fp32_dest_acc_en": false,
+      "dst_full_sync_en": false,
+      "exp_approx_mode": false,
+      "program_config": {
+        "kv_chunk_size": 128,
+        "sequence_worker_limit": 48
+      }
+    },
+    {
+      "batch_size": 32,
+      "query_heads": 12,
+      "kv_heads": 4,
+      "head_dim": 128,
+      "capacity": 1152,
+      "kv_dtype": "bfloat16",
+      "query_dtype": "bfloat16",
+      "output_dtype": "bfloat16",
+      "math_fidelity": "HiFi2",
+      "fp32_dest_acc_en": false,
+      "dst_full_sync_en": false,
+      "exp_approx_mode": false,
+      "program_config": {
+        "kv_chunk_size": 128,
+        "sequence_worker_limit": 48
+      }
+    },
+    {
+      "batch_size": 32,
+      "query_heads": 12,
+      "kv_heads": 4,
+      "head_dim": 128,
+      "capacity": 1664,
+      "kv_dtype": "bfloat16",
+      "query_dtype": "bfloat16",
+      "output_dtype": "bfloat16",
+      "math_fidelity": "HiFi2",
+      "fp32_dest_acc_en": false,
+      "dst_full_sync_en": false,
+      "exp_approx_mode": false,
+      "program_config": {
+        "kv_chunk_size": 128,
+        "sequence_worker_limit": 48
+      }
+    },
+    {
+      "batch_size": 32,
+      "query_heads": 12,
+      "kv_heads": 4,
+      "head_dim": 128,
+      "capacity": 2688,
+      "kv_dtype": "bfloat16",
+      "query_dtype": "bfloat16",
+      "output_dtype": "bfloat16",
+      "math_fidelity": "HiFi2",
+      "fp32_dest_acc_en": false,
+      "dst_full_sync_en": false,
+      "exp_approx_mode": false,
+      "program_config": {
+        "kv_chunk_size": 128,
+        "sequence_worker_limit": 48
+      }
+    },
+    {
+      "batch_size": 1,
+      "query_heads": 5,
+      "kv_heads": 1,
+      "head_dim": 128,
+      "capacity": 1664,
+      "kv_dtype": "bfloat16",
+      "query_dtype": "bfloat16",
+      "output_dtype": "bfloat16",
+      "math_fidelity": "HiFi2",
+      "fp32_dest_acc_en": false,
+      "dst_full_sync_en": false,
+      "exp_approx_mode": false,
+      "program_config": {
+        "kv_chunk_size": 128,
+        "sequence_worker_limit": 13
+      }
+    },
+    {
+      "batch_size": 1,
+      "query_heads": 5,
+      "kv_heads": 1,
+      "head_dim": 128,
+      "capacity": 2688,
+      "kv_dtype": "bfloat16",
+      "query_dtype": "bfloat16",
+      "output_dtype": "bfloat16",
+      "math_fidelity": "HiFi2",
+      "fp32_dest_acc_en": false,
+      "dst_full_sync_en": false,
+      "exp_approx_mode": false,
+      "program_config": {
+        "kv_chunk_size": 384,
+        "sequence_worker_limit": 7
+      }
+    },
+    {
+      "batch_size": 32,
+      "query_heads": 5,
+      "kv_heads": 1,
+      "head_dim": 128,
+      "capacity": 1024,
+      "kv_dtype": "bfloat16",
+      "query_dtype": "bfloat16",
+      "output_dtype": "bfloat16",
+      "math_fidelity": "HiFi2",
+      "fp32_dest_acc_en": false,
+      "dst_full_sync_en": false,
+      "exp_approx_mode": false,
+      "program_config": {
+        "kv_chunk_size": 128,
+        "sequence_worker_limit": 48
+      }
+    },
+    {
+      "batch_size": 32,
+      "query_heads": 5,
+      "kv_heads": 1,
+      "head_dim": 128,
+      "capacity": 1664,
+      "kv_dtype": "bfloat16",
+      "query_dtype": "bfloat16",
+      "output_dtype": "bfloat16",
+      "math_fidelity": "HiFi2",
+      "fp32_dest_acc_en": false,
+      "dst_full_sync_en": false,
+      "exp_approx_mode": false,
+      "program_config": {
+        "kv_chunk_size": 128,
+        "sequence_worker_limit": 36
+      }
+    },
+    {
+      "batch_size": 32,
+      "query_heads": 5,
+      "kv_heads": 1,
+      "head_dim": 128,
+      "capacity": 2688,
+      "kv_dtype": "bfloat16",
+      "query_dtype": "bfloat16",
+      "output_dtype": "bfloat16",
+      "math_fidelity": "HiFi2",
+      "fp32_dest_acc_en": false,
+      "dst_full_sync_en": false,
+      "exp_approx_mode": false,
+      "program_config": {
+        "kv_chunk_size": 128,
+        "sequence_worker_limit": 48
+      }
+    },
+    {
+      "batch_size": 1,
+      "query_heads": 8,
+      "kv_heads": 1,
+      "head_dim": 128,
+      "capacity": 1664,
+      "kv_dtype": "bfloat16",
+      "query_dtype": "bfloat16",
+      "output_dtype": "bfloat16",
+      "math_fidelity": "HiFi2",
+      "fp32_dest_acc_en": false,
+      "dst_full_sync_en": false,
+      "exp_approx_mode": false,
+      "program_config": {
+        "kv_chunk_size": 128,
+        "sequence_worker_limit": 13
+      }
+    },
+    {
+      "batch_size": 1,
+      "query_heads": 8,
+      "kv_heads": 1,
+      "head_dim": 128,
+      "capacity": 2688,
+      "kv_dtype": "bfloat16",
+      "query_dtype": "bfloat16",
+      "output_dtype": "bfloat16",
+      "math_fidelity": "HiFi2",
+      "fp32_dest_acc_en": false,
+      "dst_full_sync_en": false,
+      "exp_approx_mode": false,
+      "program_config": {
+        "kv_chunk_size": 384,
+        "sequence_worker_limit": 7
+      }
+    },
+    {
+      "batch_size": 32,
+      "query_heads": 8,
+      "kv_heads": 1,
+      "head_dim": 128,
+      "capacity": 1024,
+      "kv_dtype": "bfloat16",
+      "query_dtype": "bfloat16",
+      "output_dtype": "bfloat16",
+      "math_fidelity": "HiFi2",
+      "fp32_dest_acc_en": false,
+      "dst_full_sync_en": false,
+      "exp_approx_mode": false,
+      "program_config": {
+        "kv_chunk_size": 128,
+        "sequence_worker_limit": 48
+      }
+    },
+    {
+      "batch_size": 32,
+      "query_heads": 8,
+      "kv_heads": 1,
+      "head_dim": 128,
+      "capacity": 1664,
+      "kv_dtype": "bfloat16",
+      "query_dtype": "bfloat16",
+      "output_dtype": "bfloat16",
+      "math_fidelity": "HiFi2",
+      "fp32_dest_acc_en": false,
+      "dst_full_sync_en": false,
+      "exp_approx_mode": false,
+      "program_config": {
+        "kv_chunk_size": 128,
+        "sequence_worker_limit": 36
+      }
+    },
+    {
+      "batch_size": 32,
+      "query_heads": 8,
+      "kv_heads": 1,
+      "head_dim": 128,
+      "capacity": 2688,
+      "kv_dtype": "bfloat16",
+      "query_dtype": "bfloat16",
+      "output_dtype": "bfloat16",
+      "math_fidelity": "HiFi2",
+      "fp32_dest_acc_en": false,
+      "dst_full_sync_en": false,
+      "exp_approx_mode": false,
+      "program_config": {
+        "kv_chunk_size": 128,
+        "sequence_worker_limit": 48
+      }
+    }
+  ]
+}
