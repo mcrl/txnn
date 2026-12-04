@@ -1,8 +1,5 @@
 """Build native TTNN 2D multicast configs for prefill GEMM."""
 
-TTNN_2D_PROGRAM_TYPE = "MatmulMultiCoreReuseMultiCastProgramConfig"
-
-
 # Convert explicit dense or sparse worker geometry without mutating the recorded settings.
 def program_config_from_settings(settings):
     import ttnn

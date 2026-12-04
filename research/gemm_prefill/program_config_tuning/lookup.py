@@ -1,12 +1,11 @@
-"""Read, resolve and store prefill GEMM configurations by local shape and numerical mode."""
+"""Read and resolve prefill GEMM configurations by local shape and numerical mode."""
 
 from copy import deepcopy
 from pathlib import Path
 
 from research.common.program_config import (
-    MissingProgramConfig, index_rows, load_program_config_database, lookup_record, lookup_row, write_database,
+    MissingProgramConfig, index_rows, load_program_config_database, lookup_record,
 )
-from research.gemm_prefill.program_config_tuning.native_config import TTNN_2D_PROGRAM_TYPE
 from research.gemm_prefill.scheduler.manifest import load_schedule_manifest
 
 
@@ -18,10 +17,9 @@ EXECUTION_DEFAULTS = dict(input_cb_blocks=2, enable_input_read_lookahead=False)
 FULL_GRID = {"blackhole": (12, 10), "wormhole_b0": (8, 8)}
 
 
-# Select the architecture's full-grid optimized or native TTNN database.
-def _database_path(arch, *, backend="optimized"):
-    prefix = "ttnn_" if backend == "ttnn" else ""
-    return Path(__file__).with_name(f"{prefix}{arch}.json")
+# Select the architecture's full-grid database.
+def _database_path(arch):
+    return Path(__file__).with_name(f"{arch}.json")
 
 
 # Require an explicit A/C placement before selecting a registered M32 database.
@@ -30,54 +28,6 @@ def _m32_database_path(arch, ac_memory):
     if ac_memory not in suffixes:
         raise ValueError("M32 A/C memory must be packed_dram or l1_width_sharded")
     return Path(__file__).with_name(f"{arch}_m32_{suffixes[ac_memory]}.json")
-
-
-# Require an exact TTNN DB row compatible with the benchmark's hardware and numerics.
-def lookup_ttnn_program_config(*, arch, available_grid, math_fidelity, m, k, n,
-                             dtype_a, dtype_b, dtype_c, fp32_dest_acc_en):
-    case = dict(m=m, math_fidelity=math_fidelity, k=k, n=n, dtype_a=dtype_a, dtype_b=dtype_b, dtype_c=dtype_c,
-                fp32_dest_acc_en=fp32_dest_acc_en, **_FIXED_NUMERICS)
-    config, source = lookup_row(_database_path(arch, backend="ttnn"), _ROW_KEY_FIELDS,
-                                dict(arch=arch, program_config_type=TTNN_2D_PROGRAM_TYPE), case, required=True)
-    if any(required > available for required, available in
-           zip(config["compute_with_storage_grid_size"], available_grid)):
-        raise ValueError("TTNN config DB entry exceeds the available worker grid")
-    return config, {**source, "program_config_type": TTNN_2D_PROGRAM_TYPE}
-
-
-# Persist a confirmed configuration in the database used by its runtime placement.
-def update_database(case, backend, arch, grid, config, ac_memory="packed_dram", *, harvest_mask=None):
-    settings = {**case, **_FIXED_NUMERICS}
-    row = {field: settings[field] for field in _ROW_KEY_FIELDS}
-    program = config["program_config"]
-    header = dict(schema_version=2, arch=arch, compute_grid=grid)
-    path = _database_path(arch, backend=backend)
-    if backend == "ttnn":
-        header["program_config_type"] = TTNN_2D_PROGRAM_TYPE
-        if config.get("program_config_type", TTNN_2D_PROGRAM_TYPE) != TTNN_2D_PROGRAM_TYPE:
-            raise ValueError("TTNN DB updates require a 2D multicast winner")
-        row.update(program_config=dict(program), program_config_type=TTNN_2D_PROGRAM_TYPE)
-    else:
-        row["program_config"] = {field: program[field] for field in BLOCK_FIELDS}
-        row["execution_config"] = {name: value for name, value in config["execution_config"].items()
-                                   if value != EXECUTION_DEFAULTS[name]}
-        if case["m"] == 32:
-            path = _m32_database_path(arch, ac_memory)
-            header = dict(schema_version=2, arch=arch, ac_memory=ac_memory)
-            gx, gy = program["compute_with_storage_grid_size"]
-            workers = program.get("allowed_worker_cores", [[x, y] for y in range(gy) for x in range(gx)])
-            _, placements, _ = load_schedule_manifest()
-            schedule = placements.get((arch, gx, gy, harvest_mask, tuple(map(tuple, workers))))
-            if not _supports_m32_schedule(schedule, arch, ac_memory):
-                raise ValueError("M32 winner must match a registered schedule for this placement and harvest mask")
-            if arch == "wormhole_b0":
-                header["worker_placement"] = "distributed_uniform"
-            else:
-                row["schedule"] = schedule["artifact_stem"]
-        elif program["compute_with_storage_grid_size"] != grid:
-            raise ValueError("Winner does not use this full-grid database's schedule")
-    source = write_database(path, header, row, _ROW_KEY_FIELDS)
-    return dict(status="updated", **source, row=row)
 
 
 # Require exact measured blocks in production and retain shape/default seeds for explicit sweeps.
@@ -261,24 +211,3 @@ def select_program_config(*, arch, harvest_masks, available_grid, ac_memory="pac
         result = resolve_program_config(arch=arch, compute_grid=full_grid, allow_untuned=allow_untuned, **workload)
     program, execution, source = result
     return program, {**execution, **(execution_config or {})}, source
-
-
-# Seed the active runtime placement and each other registered Blackhole M32 packed placement.
-def sweep_program_configs(case, arch, available_grid, harvest_masks, ac_memory):
-    active = select_program_config(arch=arch, available_grid=available_grid, harvest_masks=harvest_masks,
-                                   ac_memory=ac_memory, allow_untuned=True, **case)
-    yield active
-    if arch != "blackhole" or case["m"] != 32 or ac_memory != "packed_dram":
-        return
-    current = active[0]
-    if current.get("allowed_worker_cores"):
-        yield select_program_config(arch=arch, available_grid=available_grid, harvest_masks=harvest_masks,
-                                    require_full_grid=True, allow_untuned=True, **case)
-    else:
-        schedules, _, _ = load_schedule_manifest()
-        for schedule in schedules.values():
-            workers = schedule.get("worker_cores")
-            if (schedule["arch"] == arch and workers and schedule["grid_h"] == 1
-                    and set(harvest_masks) == {int(schedule["harvest_mask"], 0)}
-                    and all(x < available_grid[0] and y < available_grid[1] for x, y in workers)):
-                yield _m32_baseline(schedule, case["k"], case["n"])
