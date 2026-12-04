@@ -8,9 +8,6 @@ from functools import lru_cache
 from itertools import product
 from math import gcd
 
-import ortools
-from ortools.sat.python import cp_model
-
 from .topology import route_edges
 
 _ALLOCATION_CACHE = OrderedDict()
@@ -69,6 +66,9 @@ def solve_work_item_allocation(topology, total_work_items, worker_count, *, max_
 
 # Solve the original balanced allocation objective using equivalent reduced edge constraints.
 def _solve_work_item_allocation(topology, total_work_items, worker_count, *, max_seconds=60, search_workers=8):
+    import ortools
+    from ortools.sat.python import cp_model
+
     workers, route_items, owner_groups = _topology_data(topology)
     banks, cores, nocs = range(len(topology.dram_banks)), range(len(workers)), topology.nocs
     low, remainder = divmod(total_work_items, len(banks))
