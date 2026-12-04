@@ -1,0 +1,4 @@
+add_subdirectory(common)
+add_subdirectory(gemm_prefill)
+add_subdirectory(attention_decode)
+add_subdirectory(attention_prefill)

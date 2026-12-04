@@ -202,7 +202,11 @@ def validate_registered_blackhole_topology(device, topology):
     grid = device.compute_with_storage_grid_size()
     dram_grid = device.dram_grid_size()
     validate_topology_grid(topology, grid, dram_grid)
-    soc = yaml.safe_load((Path(__file__).resolve().parents[2] / "tt_metal/soc_descriptors/blackhole_140_arch.yaml").read_text())
+    runtime_root = os.environ.get("TT_METAL_RUNTIME_ROOT")
+    if not runtime_root:
+        raise RuntimeError("Set TT_METAL_RUNTIME_ROOT to the pinned TT-Metal checkout")
+    descriptor_path = Path(runtime_root) / "tt_metal/soc_descriptors/blackhole_140_arch.yaml"
+    soc = yaml.safe_load(descriptor_path.read_text())
     physical = [tuple(map(int, coord.split("-"))) for coord in soc["functional_workers"]]
     columns = sorted({x for x, _ in physical})
     rows = sorted({y for _, y in physical})
